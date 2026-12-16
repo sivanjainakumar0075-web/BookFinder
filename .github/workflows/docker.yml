@@ -1,0 +1,36 @@
+name: BookFinder Docker Build and Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  docker-build-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t bookfinder:latest .
+
+      - name: Run Docker container
+        run: |
+          docker run -d --name bookfinder-test -p 5000:5000 bookfinder:latest
+          sleep 5
+
+      - name: Test application health
+        run: |
+          curl --fail http://localhost:5000/health
+
+      - name: Test application version
+        run: |
+          curl --fail http://localhost:5000/version
+
+      - name: Stop Docker container
+        if: always()
+        run: docker stop bookfinder-test || true
