@@ -43,6 +43,7 @@ BookFinder/
 ├── .dockerignore
 ├── requirements.txt
 └── README.md
+```
 ## 5. Installation
 ## 6. Docker Instructions
 ## 7. API Endpoints
