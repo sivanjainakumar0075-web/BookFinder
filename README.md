@@ -42,27 +42,39 @@ BookFinder/
 └── README.md
 ```
 
+
 ## 5. Installation
 
 To install and run BookFinder locally, follow these steps.
+
 1. Clone the repository:
+
 ```bash
 git clone https://github.com/sivanjainakumar0075-web/BookFinder.git
 ```
+
 2. Open the project folder:
+
 ```bash
 cd BookFinder
 ```
+
 3. Install dependencies:
+
 ```bash
 pip install -r requirements.txt
 ```
+
 4. Start the application:
+
 ```bash
 python app/app.py
 ```
+
 5. Open the application in your browser:
+
 `http://localhost:5000`
+
 
 ## 6. Docker Instructions
 
@@ -143,10 +155,10 @@ The workflow performs the following tasks:
 4. Tests the application health endpoint.
 5. Tests the application version endpoint.
 6. Stops the Docker container.
-   
+
 The workflow was executed successfully on the main branch.
 
-Result: All workflow steps passed.
+**Result:** All workflow steps passed.
 
 ## 10. External API
 
@@ -154,7 +166,7 @@ BookFinder uses the Open Library API to retrieve book information.
 
 API URL:
 
-https://openlibrary.org/search.json
+[Open Library Search API](https://openlibrary.org/search.json)
 
 The application uses this API to:
 
