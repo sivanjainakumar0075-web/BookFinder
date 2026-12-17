@@ -1,0 +1,13 @@
+---
+- name: Stop and remove BookFinder container
+  hosts: bookfinder
+  connection: local
+
+  vars:
+    container_name: ansible_jbsivan_bookfinder
+
+  tasks:
+    - name: Stop and remove BookFinder container
+      community.docker.docker_container:
+        name: "{{ container_name }}"
+        state: absent

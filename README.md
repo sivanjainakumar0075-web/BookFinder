@@ -259,3 +259,71 @@ BookFinder demonstrates the practical application of software engineering princi
 The project includes requirements documentation, system architecture, REST API implementation, automated testing, Docker containerization, and continuous integration.
 
 Future laboratory assignments will extend the application with infrastructure automation, CI/CD deployment, Kubernetes orchestration, and security testing.
+
+
+## 15. Lab 3: Build and Run BookFinder with Ansible and Docker
+
+### Environment
+- Operating System: Windows with WSL 2 (Ubuntu)
+- Docker Engine: 29.1.3
+- Ansible Core: 2.20.1
+- Docker image: `bookfinder:1.0.0`
+- Container name: `ansible_jbsivan_bookfinder`
+- Host port: 5000
+- Container port: 5000
+
+### Ansible Files
+- `ansible/inventory/local.ini` - Local Ubuntu inventory.
+- `ansible/playbooks/deploy.yml` - Builds the Docker image and starts the BookFinder container.
+- `ansible/playbooks/cleanup.yml` - Stops and removes the BookFinder container.
+
+### Commands Used
+
+Check deployment syntax:
+
+```bash
+ansible-playbook -i ansible/inventory/local.ini ansible/playbooks/deploy.yml --syntax-check
+
+
+Press **Enter**.
+
+### Step 2 — Add the remaining text
+
+Copy and paste this into the same terminal:
+
+```text
+Deploy the application:
+
+`ansible-playbook -i ansible/inventory/local.ini ansible/playbooks/deploy.yml`
+
+Check the running container:
+
+`docker ps`
+
+Verify the application:
+
+`curl http://127.0.0.1:5000/`
+`curl http://127.0.0.1:5000/health`
+`curl http://127.0.0.1:5000/version`
+
+Test redeployment:
+
+`ansible-playbook -i ansible/inventory/local.ini ansible/playbooks/deploy.yml`
+
+The second deployment completed with `changed=0`, confirming idempotent behavior.
+
+Clean up the container:
+
+`ansible-playbook -i ansible/inventory/local.ini ansible/playbooks/cleanup.yml`
+
+### Results
+
+- Docker image built successfully.
+- BookFinder container started successfully.
+- Home, health and version endpoints returned successful responses.
+- Repeated deployment did not create duplicate containers.
+- Cleanup playbook successfully stopped and removed the container.
+- Final deployment was successful, and the health endpoint returned `{"status":"ok"}`.
+
+**Note:** This laboratory was completed using a local Ubuntu environment inside WSL 2. Port 5000 was selected for local testing, not a shared course runner.
+

@@ -1,0 +1,28 @@
+---
+- name: Build and deploy BookFinder application
+  hosts: bookfinder
+  connection: local
+
+  vars:
+    app_image: bookfinder:1.0.0
+    container_name: ansible_jbsivan_bookfinder
+    host_port: 5000
+    container_port: 5000
+
+  tasks:
+    - name: Build BookFinder Docker image
+      community.docker.docker_image:
+        name: "{{ app_image }}"
+        source: build
+        build:
+          path: "{{ playbook_dir }}/../.."
+        state: present
+
+    - name: Start BookFinder container
+      community.docker.docker_container:
+        name: "{{ container_name }}"
+        image: "{{ app_image }}"
+        state: started
+        restart_policy: unless-stopped
+        published_ports:
+          - "{{ host_port }}:{{ container_port }}"
