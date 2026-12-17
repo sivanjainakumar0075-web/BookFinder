@@ -11,8 +11,8 @@ logger = logging.getLogger(__name__)
 
 OPEN_LIBRARY_URL = "https://openlibrary.org"
 API_TIMEOUT = 5
-APP_VERSION = "1.0.0"
-
+APP_VERSION = os.environ.get("APP_VERSION", "1.0.0")
+APP_RELEASE = os.environ.get("APP_RELEASE", "blue")
 # Initial application-wide reading list
 reading_list = {}
 
@@ -24,7 +24,8 @@ def home():
     return jsonify({
         "application": "BookFinder",
         "message": "Welcome to BookFinder API",
-        "version": APP_VERSION
+        "version": APP_VERSION,
+        "release": APP_RELEASE
     }), 200
 
 
