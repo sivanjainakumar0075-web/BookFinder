@@ -23,6 +23,11 @@ def test_home(client):
     assert response.status_code == 200
     assert response.json["application"] == "BookFinder"
 
+# Test application release identifier
+def test_home_release_identifier(client):
+    response = client.get("/")
+    assert response.status_code == 200
+    assert response.json["release"] == "blue"
 
 # Test health endpoint
 def test_health(client):
