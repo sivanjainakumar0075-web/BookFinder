@@ -213,7 +213,7 @@ curl -X PATCH http://localhost:5000/api/reading-list/OL123W \
 }
 ```
 
-Supported statuses:
+**Supported statuses:**
 
 - To Read
 - Reading
@@ -271,4 +271,5 @@ curl -X DELETE http://localhost:5000/api/reading-list/OL123W
 - The reading list is stored in memory and resets when the application restarts.
 - The application listens on `0.0.0.0:5000` inside the container.
 - The application version is currently `1.0.0`.
+
 
