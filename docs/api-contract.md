@@ -4,14 +4,6 @@
 
 BookFinder provides a REST API for searching books, viewing book information, and managing a personal reading list.
 
-**Base URL (local):**
-
-`http://localhost:5000`
-
-**External data source:** Open Library API.
-
-The application uses JSON for API requests and responses.
-
 ## 2. Application Home
 
 Returns basic information about the BookFinder application.
