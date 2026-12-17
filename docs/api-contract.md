@@ -1,5 +1,3 @@
-
-
 # BookFinder API Contract
 
 ## 1. Overview
@@ -12,7 +10,29 @@ BookFinder provides a REST API for searching books, viewing book information, an
 
 **External data source:** Open Library API.
 
-## 2. Health Check
+The application uses JSON for API requests and responses.
+
+## 2. Application Home
+
+Returns basic information about the BookFinder application.
+
+**Request:**
+
+```bash
+curl http://localhost:5000/
+```
+
+**Successful response (200):**
+
+```json
+{
+  "application": "BookFinder",
+  "message": "Welcome to BookFinder API",
+  "version": "1.0.0"
+}
+```
+
+## 3. Health Check
 
 Checks whether the application is running.
 
@@ -30,7 +50,7 @@ curl http://localhost:5000/health
 }
 ```
 
-## 3. Application Version
+## 4. Application Version
 
 Returns the application name and version.
 
@@ -49,7 +69,7 @@ curl http://localhost:5000/version
 }
 ```
 
-## 4. Search Books
+## 5. Search Books
 
 Searches for books using a title or author name.
 
@@ -77,7 +97,7 @@ curl "http://localhost:5000/api/books/search?q=Python"
 }
 ```
 
-The example book result is illustrative. Actual results depend on Open Library.
+*Note: The example book result is illustrative. Actual results depend on Open Library.*
 
 **Invalid request (400):**
 
@@ -85,7 +105,7 @@ The example book result is illustrative. Actual results depend on Open Library.
 curl http://localhost:5000/api/books/search
 ```
 
-Response:
+**Response:**
 
 ```json
 {
@@ -101,7 +121,7 @@ Response:
 }
 ```
 
-## 5. Get Book Details
+## 6. Get Book Details
 
 Retrieves detailed information about a book using its Open Library work ID.
 
@@ -122,7 +142,7 @@ curl http://localhost:5000/api/books/OL82563W
 }
 ```
 
-The example values are illustrative.
+*Note: The example values are illustrative. Actual information depends on Open Library.*
 
 **Invalid book identifier (400):**
 
@@ -140,7 +160,15 @@ The example values are illustrative.
 }
 ```
 
-## 6. Add a Book to Reading List
+**External service failure (502):**
+
+```json
+{
+  "error": "External book service is unavailable"
+}
+```
+
+## 7. Add a Book to Reading List
 
 Adds a book to the personal reading list.
 
@@ -170,7 +198,15 @@ curl -X POST http://localhost:5000/api/reading-list \
 }
 ```
 
-## 7. View Reading List
+**Duplicate book (400):**
+
+```json
+{
+  "error": "Book already exists in reading list"
+}
+```
+
+## 8. View Reading List
 
 Returns all books currently stored in the reading list.
 
@@ -192,7 +228,7 @@ curl http://localhost:5000/api/reading-list
 ]
 ```
 
-## 8. Update Reading Status
+## 9. Update Reading Status
 
 Updates the reading status of an existing book.
 
@@ -236,7 +272,7 @@ curl -X PATCH http://localhost:5000/api/reading-list/OL123W \
 }
 ```
 
-## 9. Remove a Book
+## 10. Remove a Book
 
 Removes a book from the reading list.
 
@@ -254,21 +290,33 @@ curl -X DELETE http://localhost:5000/api/reading-list/OL123W
 }
 ```
 
-## 10. Error Responses
+**Reading-list entry not found (404):**
+
+```json
+{
+  "error": "Reading-list entry not found"
+}
+```
+
+## 11. Error Responses
+
+The application returns appropriate HTTP status codes when requests succeed or errors occur.
 
 | HTTP status | Meaning |
 |---|---|
-| 400 | Invalid input or book identifier |
+| 200 | Request successful |
+| 201 | Book successfully added |
+| 400 | Invalid input, invalid book identifier, or duplicate book |
 | 404 | Book or reading-list entry not found |
 | 502 | External book service unavailable |
 
-## 11. Notes
+## 12. Notes
 
-- All API responses use JSON.
+- All API endpoint responses use JSON.
 - Book search uses the Open Library Search API.
 - Book details are retrieved from the Open Library Works API.
 - External API requests use a 5-second timeout.
-- External API errors are handled without crashing the application.
+- External API request failures are handled without crashing the application.
 - The reading list is stored in memory and resets when the application restarts.
 - The application listens on `0.0.0.0:5000` inside the container.
 - The application version is currently `1.0.0`.
