@@ -1,11 +1,8 @@
 # BookFinder
-
 Modern Software Engineering course project - Book Search and Reading Helper.
 
 ## 1. Project Overview
-
 BookFinder is a web-based application that allows users to search for books, view book information, and manage a personal reading list.
-
 The application uses the Open Library API to retrieve book information.
 
 ## 2. Technologies Used
@@ -48,37 +45,26 @@ BookFinder/
 ## 5. Installation
 
 To install and run BookFinder locally, follow these steps.
-
 1. Clone the repository:
-
 ```bash
 git clone https://github.com/sivanjainakumar0075-web/BookFinder.git
 ```
-
 2. Open the project folder:
-
 ```bash
 cd BookFinder
 ```
-
 3. Install dependencies:
-
 ```bash
 pip install -r requirements.txt
 ```
-
 4. Start the application:
-
 ```bash
 python app/app.py
 ```
-
 5. Open the application in your browser:
-
 `http://localhost:5000`
 
 ## 6. Docker Instructions
-
 
 To build and run BookFinder using Docker, follow these steps.
 
@@ -138,7 +124,7 @@ The BookFinder application was tested using Pytest and GitHub Actions.
 - Docker container startup: Successful
 - Health endpoint test: Passed
 - Version endpoint test: Passed
-
+  
 All automated tests completed successfully.
 
 ## 9. Continuous Integration
@@ -157,7 +143,7 @@ The workflow performs the following tasks:
 4. Tests the application health endpoint.
 5. Tests the application version endpoint.
 6. Stops the Docker container.
-
+   
 The workflow was executed successfully on the main branch.
 
 Result: All workflow steps passed.
@@ -177,7 +163,7 @@ The application uses this API to:
 - Retrieve author names.
 - Retrieve publication years.
 - Display book information to users.
-
+  
 The application sends HTTP requests to the Open Library service using the Python Requests library.
 
 ## 11. Project Documentation
@@ -191,5 +177,5 @@ The documentation includes:
 - `architecture.md` – Application architecture and design.
 - `requirements-traceability.md` – Requirements traceability.
 - `sdlc-plan.md` – Software development life cycle plan.
-
+  
 These documents describe the planning, requirements and design of the BookFinder application.
