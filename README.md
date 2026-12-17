@@ -1,9 +1,14 @@
 # BookFinder
+
 Modern Software Engineering course project - Book Search and Reading Helper.
 
 ## 1. Project Overview
+
 BookFinder is a web-based application that allows users to search for books, view book information, and manage a personal reading list.
+
 The application uses the Open Library API to retrieve book information.
+
+The project is developed using Python and Flask and follows software engineering and DevOps practices.
 
 ## 2. Technologies Used
 
@@ -14,6 +19,7 @@ The application uses the Open Library API to retrieve book information.
 - Docker
 - GitHub Actions
 - Open Library API
+- Git and GitHub
 
 ## 3. Main Features
 
@@ -23,14 +29,25 @@ The application uses the Open Library API to retrieve book information.
 - View the reading list.
 - Update reading status.
 - Remove books from the reading list.
+- Validate API requests.
+- Handle external API failures.
+- Provide application health and version information.
 
 ## 4. Project Structure
 
 ```text
 BookFinder/
 ├── app/
+│   ├── README.md
 │   └── app.py
 ├── docs/
+│   ├── project-proposal.md
+│   ├── requirements.md
+│   ├── architecture.md
+│   ├── requirements-traceability.md
+│   ├── sdlc-plan.md
+│   ├── api-contract.md
+│   └── future-labs-plan.md
 ├── tests/
 │   └── test_app.py
 ├── .github/
@@ -42,63 +59,69 @@ BookFinder/
 └── README.md
 ```
 
-
 ## 5. Installation
 
 To install and run BookFinder locally, follow these steps.
 
-1. Clone the repository:
+### Step 1: Clone the repository
 
 ```bash
 git clone https://github.com/sivanjainakumar0075-web/BookFinder.git
 ```
 
-2. Open the project folder:
+### Step 2: Open the project folder
 
 ```bash
 cd BookFinder
 ```
 
-3. Install dependencies:
+### Step 3: Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-4. Start the application:
+### Step 4: Start the application
 
 ```bash
 python app/app.py
 ```
 
-5. Open the application in your browser:
+### Step 5: Open the application
+
+Open the following address in your browser:
 
 `http://localhost:5000`
-
 
 ## 6. Docker Instructions
 
 To build and run BookFinder using Docker, follow these steps.
 
-1. Build the Docker image:
+### Step 1: Build the Docker image
 
 ```bash
 docker build -t bookfinder:latest .
 ```
 
-2. Run the Docker container:
+### Step 2: Run the Docker container
 
 ```bash
 docker run -d -p 5000:5000 --name bookfinder bookfinder:latest
 ```
 
-3. Check the application health:
+### Step 3: Check application health
 
 ```bash
 curl http://localhost:5000/health
 ```
 
-4. Stop the container:
+### Step 4: Check application version
+
+```bash
+curl http://localhost:5000/version
+```
+
+### Step 5: Stop the container
 
 ```bash
 docker stop bookfinder
@@ -106,19 +129,21 @@ docker stop bookfinder
 
 ## 7. API Endpoints
 
-The BookFinder application provides the following API endpoints.
+The BookFinder application provides the following REST API endpoints.
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | / | Application information |
-| GET | /health | Health check |
-| GET | /version | Application version |
-| GET | /api/books/search?q=Harry Potter | Search books |
-| GET | /api/books/OL82563W | Get book details |
-| POST | /api/reading-list | Add a book |
-| GET | /api/reading-list | View reading list |
-| PATCH | /api/reading-list/OL82563W | Update reading status |
-| DELETE | /api/reading-list/OL82563W | Remove a book |
+| GET | `/` | Application information |
+| GET | `/health` | Health check |
+| GET | `/version` | Application version |
+| GET | `/api/books/search?q=Harry%20Potter` | Search books |
+| GET | `/api/books/OL82563W` | Get book details |
+| POST | `/api/reading-list` | Add a book |
+| GET | `/api/reading-list` | View reading list |
+| PATCH | `/api/reading-list/OL82563W` | Update reading status |
+| DELETE | `/api/reading-list/OL82563W` | Remove a book |
+
+For detailed API requests, example responses, and error codes, see `docs/api-contract.md`.
 
 ## 8. Testing Results
 
@@ -126,18 +151,31 @@ The BookFinder application was tested using Pytest and GitHub Actions.
 
 ### Python Unit Tests
 
-- Total tests executed: 8
-- Tests passed: 8
+- Total tests executed: 10
+- Tests passed: 10
 - Tests failed: 0
+
+The tests cover:
+
+1. Application home endpoint.
+2. Health endpoint.
+3. Version endpoint.
+4. Search input validation.
+5. Adding a book.
+6. Viewing the reading list.
+7. Updating reading status.
+8. Removing a book.
+9. Successful book search using a mocked API response.
+10. External API timeout handling using a mock.
 
 ### Docker Tests
 
-- Docker image build: Successful
-- Docker container startup: Successful
-- Health endpoint test: Passed
-- Version endpoint test: Passed
-  
-All automated tests completed successfully.
+- Docker image build: Successful.
+- Docker container startup: Successful.
+- Health endpoint test: Passed.
+- Version endpoint test: Passed.
+
+All 10 Python unit tests passed, and the Docker build and container verification completed successfully through GitHub Actions.
 
 ## 9. Continuous Integration
 
@@ -175,8 +213,10 @@ The application uses this API to:
 - Retrieve author names.
 - Retrieve publication years.
 - Display book information to users.
-  
+
 The application sends HTTP requests to the Open Library service using the Python Requests library.
+
+External API requests use a timeout to prevent the application from waiting indefinitely for a response.
 
 ## 11. Project Documentation
 
@@ -189,5 +229,33 @@ The documentation includes:
 - `architecture.md` – Application architecture and design.
 - `requirements-traceability.md` – Requirements traceability.
 - `sdlc-plan.md` – Software development life cycle plan.
-  
-These documents describe the planning, requirements and design of the BookFinder application.
+- `api-contract.md` – REST API endpoints, requests, responses and error codes.
+- `future-labs-plan.md` – Planned development and improvements for Labs 3, 4, 5 and 6.
+
+These documents describe the planning, requirements, architecture, API design and future development of the BookFinder application.
+
+## 12. Future Development
+
+BookFinder will be extended through the following laboratory assignments:
+
+- **Lab 3:** Infrastructure automation using Ansible and Docker.
+- **Lab 4:** Continuous integration and delivery with blue-green deployment.
+- **Lab 5:** Kubernetes deployment using Kind.
+- **Lab 6:** Application security analysis using Semgrep and Trivy.
+
+The application will maintain its existing REST API contract and core functionality throughout these future development stages.
+
+## 13. Project Limitations
+
+- The reading list is stored in memory and resets when the application restarts.
+- User authentication and profiles are not included.
+- Book information depends on the availability of the Open Library API.
+- The application is currently designed as a minimum viable product.
+
+## 14. Project Conclusion
+
+BookFinder demonstrates the practical application of software engineering principles through the development of a book search and reading-list application.
+
+The project includes requirements documentation, system architecture, REST API implementation, automated testing, Docker containerization, and continuous integration.
+
+Future laboratory assignments will extend the application with infrastructure automation, CI/CD deployment, Kubernetes orchestration, and security testing.
