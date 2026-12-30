@@ -1,8 +1,10 @@
 
 
+from unittest.mock import Mock, patch
+
 import pytest
 import requests
-from unittest.mock import Mock, patch
+
 from app.app import app, reading_list
 
 
