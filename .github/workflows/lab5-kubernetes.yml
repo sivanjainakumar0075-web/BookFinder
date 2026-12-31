@@ -1,0 +1,39 @@
+name: BookFinder Lab 5 Kubernetes Deployment
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-kubernetes-files:
+    name: Validate Kubernetes Manifests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check Kubernetes manifest files
+        run: |
+          test -f k8s/kind-config.yaml
+          test -f k8s/deployment.yaml
+          test -f k8s/service.yaml
+          test -f k8s/README.md
+
+      - name: Display deployment manifests
+        run: |
+          cat k8s/deployment.yaml
+          cat k8s/service.yaml
+
+  deploy-to-shared-kind:
+    name: Deploy to Shared GitHub Kind Runner
+    needs: validate-kubernetes-files
+    if: ${{ vars.GITHUB_RUNNER_LABEL != '' && vars.BOOKFINDER_HOST_PORT != '' }}
+    runs-on: [self-hosted, linux]
+    steps:
+      - name: Explain runner configuration
+        run: |
+          echo "Shared runner deployment requires the instructor-provided runner label."
+          echo "Configure the runner labels and assigned host port before enabling deployment."

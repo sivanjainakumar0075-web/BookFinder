@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gh-tst-sivan-jainakumar-bookfinder
+  namespace: gh-tst-sivan-jainakumar
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gh-tst-sivan-jainakumar-bookfinder
+  template:
+    metadata:
+      labels:
+        app: gh-tst-sivan-jainakumar-bookfinder
+    spec:
+      containers:
+        - name: bookfinder
+          image: gh-tst-sivan-jainakumar-bookfinder:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 10
+            periodSeconds: 10
