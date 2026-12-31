@@ -1,0 +1,7 @@
+BOOKFINDER - STATIC CODE ANALYSIS REPORT
+Student: Sivan Jainakumar
+Student ID: ST91843
+Thu Dec 31 19:41:29 UTC 2026
+7f95b2c1bc2ac4060a11d75646daef59f2aef564
+ruff 0.17.8
+All checks passed!

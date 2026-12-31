@@ -1,0 +1,43 @@
+BOOKFINDER - STATIC APPLICATION SECURITY TESTING (SAST)
+Student: Sivan Jainakumar
+Student ID: ST91843
+Date:
+Thu Dec 31 19:42:50 UTC 2026
+Git commit:
+7f95b2c1bc2ac4060a11d75646daef59f2aef564
+Semgrep version:
+1.190.0
+SAST scan results:
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 31 files tracked by git with 1074 Code rules:
+                                                                                                                        
+  Language      Rules   Files          Origin      Rules                                                                
+ ─────────────────────────────        ───────────────────                                                               
+  <multilang>      58      21          Community    1074                                                                
+  yaml             35       8                                                                                           
+  dockerfile        6       2                                                                                           
+  python          243       1                                                                                           
+                                                                                                                        
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 0 (0 blocking)
+ • Rules run: 340
+ • Targets scanned: 31
+ • Parsed lines: ~99.7%
+ • Scan skipped: 
+   ◦ Files matching .semgrepignore patterns: 1
+ • Scan was limited to files tracked by git
+ • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+Ran 340 rules on 31 files: 0 findings.
+(need more rules? `semgrep login` for additional free Semgrep Registry rules)
+
+If Semgrep missed a finding, please send us feedback to let us know!
+See https://semgrep.dev/docs/reporting-false-negatives/
