@@ -154,3 +154,22 @@ def test_search_external_api_timeout(mock_get, client):
     assert response.json["error"] == "External book service is unavailable"
 
     mock_get.assert_called_once()
+
+
+# Lab 6: Reject malformed book identifiers before external requests
+@pytest.mark.parametrize(
+    ("book_id", "expected_status"),
+    [
+        ("OL123ABCW", 400),
+        ("OL123W/other", 404),
+        ("https://example.com", 404),
+        ("OLW", 400),
+        ("OL123", 400),
+    ],
+)
+def test_get_book_rejects_invalid_identifier(book_id, expected_status, client):
+    response = client.get(f"/api/books/{book_id}")
+
+    assert response.status_code == expected_status
+    if expected_status == 400:
+        assert response.json["error"] == "Invalid book identifier"

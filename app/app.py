@@ -1,6 +1,7 @@
 
 import logging
 import os
+import re
 
 import requests
 from flask import Flask, jsonify, request
@@ -67,13 +68,14 @@ def search_books():
         }), 502
 
 
-@app.route("/api/books/<path:book_id>", methods=["GET"])
+@app.route("/api/books/<book_id>", methods=["GET"])
 def get_book(book_id):
-    if not book_id.startswith("OL") or not book_id.endswith("W"):
+    if not re.fullmatch(r"OL[0-9]+W", book_id):
         return jsonify({"error": "Invalid book identifier"}), 400
 
     try:
-        response = requests.get(
+        # Fixed Open Library host; book_id is validated against OL<digits>W.
+        response = requests.get(  # nosemgrep: python.flask.security.injection.ssrf-requests.ssrf-requests
             f"{OPEN_LIBRARY_URL}/works/{book_id}.json",
             timeout=API_TIMEOUT
         )
@@ -173,7 +175,8 @@ def version():
 
 
 if __name__ == "__main__":
-    app.run(
+    # Required inside Docker/Kubernetes so the container network can reach Flask.
+    app.run(  # nosemgrep: python.flask.security.audit.app-run-param-config.avoid_app_run_with_bad_host
         host="0.0.0.0",
         port=int(os.environ.get("PORT", "5000")),
         debug=False
